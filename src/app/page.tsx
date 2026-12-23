@@ -4,7 +4,7 @@ import Community from '@/components/Community';
 import FeatureArt from '@/components/FeatureArt';
 import HeroCta, { HeroVersion } from '@/components/HeroCta';
 import Principles from '@/components/Principles';
-import { ART, ART_CREDIT, FEATURED, HERO, STRIP, type Still } from '@/lib/films';
+import { ART, ART_CREDIT, FEATURED, HERO, type Still } from '@/lib/films';
 
 export const metadata: Metadata = {
   title: { absolute: 'Fanimate: free to animate' },
@@ -80,20 +80,21 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="strip" aria-label="More films">
-          {STRIP.map((row, r) => (
-            <div className="strip-row" data-strip={r % 2 === 0 ? 'left' : 'right'} key={r}>
-              {row.map((f) => (
-                <figure className="strip-item" key={f.src + r}>
-                  <Img pic={f} />
-                  <figcaption>
-                    <b>{f.title}</b>
-                    <span>{f.by}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          ))}
+        <div className="wrap studio">
+          <div className="section-head" data-reveal>
+            <h2>The whole film, one window.</h2>
+            <p className="muted">Draw it, rig it, time it and voice it, all in one place.</p>
+          </div>
+          <figure className="studio-shot" data-reveal>
+            <img
+              src="/films/app-window.webp"
+              alt="Fanimate with Ade from Undergraduate open on the canvas, his bones and layers listed on the right and the timeline below."
+              width={1366}
+              height={768}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 

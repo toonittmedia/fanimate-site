@@ -510,6 +510,23 @@ code {
 }
 
 /* The strip: two rows of films that slide past in opposite directions as the page scrolls. */
+.studio {
+  margin-top: clamp(80px, 9vw, 128px);
+}
+
+.studio-shot {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 120px -30px rgba(132, 80, 245, 0.45), 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.studio-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .strip {
   margin-top: clamp(56px, 7vw, 96px);
   display: grid;
