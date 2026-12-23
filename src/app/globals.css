@@ -952,6 +952,13 @@ code {
   fill: var(--amber);
 }
 
+.pr-stalk {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
 .pr-violet {
   fill: var(--violet);
 }

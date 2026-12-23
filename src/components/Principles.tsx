@@ -47,7 +47,7 @@ function Scene({ id }: { id: (typeof CARDS)[number]['id'] }) {
       return (
         <>
           <Ground />
-          <g data-p="ball" style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}>
+          <g data-p="ball">
             <circle cx="160" cy={GROUND - 22} r="22" className="pr-amber" />
           </g>
         </>
@@ -56,7 +56,7 @@ function Scene({ id }: { id: (typeof CARDS)[number]['id'] }) {
       return (
         <>
           <Ground />
-          <g data-p="sack" style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}>
+          <g data-p="sack">
             <rect x="132" y={GROUND - 56} width="56" height="56" rx="14" className="pr-violet" />
             <circle cx="150" cy={GROUND - 36} r="4" className="pr-eye" />
             <circle cx="170" cy={GROUND - 36} r="4" className="pr-eye" />
@@ -67,12 +67,11 @@ function Scene({ id }: { id: (typeof CARDS)[number]['id'] }) {
       return (
         <>
           <Ground />
+          <path data-p="stalk" d={`M64 ${GROUND - 48} Q 64 ${GROUND - 84} 64 ${GROUND - 104}`} className="pr-stalk" />
+          <circle data-p="tip" cx="64" cy={GROUND - 104} r="9" className="pr-amber" />
           <g data-p="body">
             <rect x="40" y={GROUND - 48} width="48" height="48" rx="12" className="pr-teal" />
           </g>
-          {[0, 1, 2, 3].map((i) => (
-            <circle key={i} data-p="tail" cx={40 - i * 4} cy={GROUND - 54 - i * 14} r={7 - i} className="pr-amber" />
-          ))}
         </>
       );
     case 'ease':
@@ -116,14 +115,14 @@ function build(id: string, root: HTMLElement): gsap.core.Timeline {
   switch (id) {
     case 'squash': {
       const b = q('[data-p="ball"]');
-      gsap.set(b, { transformOrigin: '50% 100%' });
-      tl.set(b, { y: -110, scaleX: 0.85, scaleY: 1.18 })
-        .to(b, { y: 0, scaleX: 0.85, scaleY: 1.18, duration: 0.42, ease: 'power2.in' })
-        .to(b, { scaleX: 1.4, scaleY: 0.6, duration: 0.08, ease: 'power1.out' })
-        .to(b, { scaleX: 0.85, scaleY: 1.18, duration: 0.08 })
+      gsap.set(b, { transformOrigin: '50% 100%', y: -110, scaleX: 1, scaleY: 1 });
+      tl.to(b, { y: 0, duration: 0.42, ease: 'power2.in' })
+        .to(b, { scaleX: 0.84, scaleY: 1.2, duration: 0.42, ease: 'power3.in' }, '<')
+        .to(b, { scaleX: 1.45, scaleY: 0.58, duration: 0.07, ease: 'power1.out' })
+        .to(b, { scaleX: 0.86, scaleY: 1.16, duration: 0.08, ease: 'power1.in' })
         .to(b, { y: -110, duration: 0.42, ease: 'power2.out' }, '<')
-        .to(b, { scaleX: 1, scaleY: 1, duration: 0.2, ease: 'sine.out' }, '-=0.2')
-        .to({}, { duration: 0.15 });
+        .to(b, { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'power2.out' }, '<0.08')
+        .to({}, { duration: 0.06 });
       break;
     }
     case 'anticipation': {
@@ -138,15 +137,24 @@ function build(id: string, root: HTMLElement): gsap.core.Timeline {
       break;
     }
     case 'follow': {
-      const body = q('[data-p="body"]');
-      const tail = q('[data-p="tail"]');
+      const body = q('[data-p="body"]')[0];
+      const stalk = q('[data-p="stalk"]')[0];
+      const tip = q('[data-p="tip"]')[0];
+      const st = { b: 0, t: 0 };
+      const x0 = 64;
+      const draw = () => {
+        body.setAttribute('transform', `translate(${st.b} 0)`);
+        const bx = x0 + st.b;
+        const tx = x0 + st.t;
+        stalk.setAttribute('d', `M${bx} ${GROUND - 48} Q ${bx} ${GROUND - 84} ${tx} ${GROUND - 104}`);
+        tip.setAttribute('cx', String(tx));
+      };
+      draw();
       const go = (x: number) => {
         const at = tl.duration();
-        tl.to(body, { x, duration: 0.7, ease: 'power3.inOut' }, at);
-        tail.forEach((t, i) =>
-          tl.to(t, { x, duration: 0.7 + i * 0.12, ease: 'back.out(3)' }, at + 0.06 * (i + 1)),
-        );
-        tl.to({}, { duration: 0.5 });
+        tl.to(st, { b: x, duration: 0.7, ease: 'power3.inOut', onUpdate: draw }, at);
+        tl.to(st, { t: x, duration: 1.3, ease: 'elastic.out(1.1, 0.32)', onUpdate: draw }, at + 0.18);
+        tl.to({}, { duration: 0.2 });
       };
       go(192);
       go(0);
