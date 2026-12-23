@@ -31,11 +31,11 @@ export const ART_CREDIT = {
 
 export const HERO: Still = {
   src: '/films/hero.webp',
-  title: 'Night flight',
-  by: PC(11, 'Witches of Chaosah'),
-  alt: 'A young witch and her cat fly on a broom past two full moons, a bat at their heels.',
+  title: 'First day',
+  by: 'Undergraduate, by Toonitt Media · Coming February 2027',
+  alt: 'Three cartoon friends, Ade, Dayo and Ola, walk through the gate of Lagos State University on a warm morning.',
   w: 1920,
-  h: 1109,
+  h: 1080,
 };
 
 /** The three big films at the top of the films section. */
