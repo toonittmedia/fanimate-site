@@ -60,7 +60,7 @@ export default function InstallPage() {
         title={<>Up and running in a minute.</>}
         sub="Free, with no account and no internet needed. Pick your system and follow three steps."
         credit="Undergraduate, by Toonitt Media · Coming February 2027"
-        focus="42% 40%"
+        focus="22% 40%"
       >
         <HeroCta />
         <a className="button" href={`${RELEASES}/latest`}>
