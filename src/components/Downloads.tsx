@@ -41,33 +41,57 @@ export default function Downloads() {
             <a href={RELEASES_PAGE}>GitHub releases page</a>.
           </p>
         ) : (
-          <div className="platforms">
-            {platforms.map((p) => {
-              const suggested = p.id === mine;
-              const found = p.found as Found[];
-              const main = found.find((f) => f.main);
-              return (
-                <div key={p.id} className={suggested ? 'platform suggested' : 'platform'}>
-                  {suggested && <span className="badge">For this computer</span>}
-                  <h3>{p.name}</h3>
-                  <p className="fine">{p.note}</p>
-                  <ul>
-                    {found.map((f) => (
-                      <li key={f.name}>
-                        <a className={f.main ? 'button primary small' : undefined} href={f.url}>
-                          {f.label}
-                        </a>{' '}
-                        {formatSize(f.size) && <span className="size mono">{formatSize(f.size)}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                  {!main && <p className="fine">No installer in this release; use a portable build.</p>}
+          (() => {
+            const me = platforms.find((p) => p.id === mine && (p.found as Found[]).some((f) => f.main));
+            const others = platforms.filter((p) => p !== me);
+            const meFiles = me ? (me.found as Found[]) : [];
+            const main = meFiles.find((f) => f.main);
+            const rest = meFiles.filter((f) => !f.main);
+            return (
+              <div className={me ? 'dl-a' : 'dl-a solo'}>
+                {me && main && (
+                  <div className="dl-main">
+                    <a className="button primary dl-big" href={main.url}>
+                      <svg className="dl-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 4v13M6 11l6 6 6-6M5 21h14" />
+                      </svg>
+                      Download for {me.name}
+                      {formatSize(main.size) && <span className="dl-size mono">{formatSize(main.size)}</span>}
+                    </a>
+                    <p className="fine dl-meta">{me.note}</p>
+                    {rest.length > 0 && (
+                      <div className="chips dl-rest">
+                        {rest.map((f) => (
+                          <a key={f.name} className="chip" href={f.url}>
+                            {f.label}
+                            {formatSize(f.size) && <span className="mono">{formatSize(f.size)}</span>}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className="dl-others">
+                  {!me && <p className="fine dl-pick">Pick your system.</p>}
+                  {others.map((p) => (
+                    <div key={p.id} className="dl-other">
+                      <h3>{p.name}</h3>
+                      <div className="chips">
+                        {(p.found as Found[]).map((f) => (
+                          <a key={f.name} className={f.main ? 'chip main' : 'chip'} href={f.url}>
+                            {f.label}
+                            {formatSize(f.size) && <span className="mono">{formatSize(f.size)}</span>}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })()
         )}
-        <p className="fine">
+        <p className="fine dl-foot">
           {sums && (
             <>
               <a href={sums}>SHA-256 checksums</a>

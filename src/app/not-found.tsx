@@ -1,33 +1,28 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import PageHero from '@/components/PageHero';
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: 'Page not found',
   robots: { index: false },
 };
 
 export default function NotFound() {
   return (
-    <section className="hero not-found">
-      <div className="wrap">
-        <p className="eyebrow">
-          <i /> Frame 404
-        </p>
-        <h1>
-          This frame is <span className="gradient-text">empty</span>.
-        </h1>
-        <p className="sub">
-          The page you asked for is not here. It may have moved, or the link may have a typo.
-        </p>
-        <div className="cta">
-          <Link href="/" className="button primary">
-            Back to the start
-          </Link>
-          <Link href="/install" className="button">
-            Install Fanimate
-          </Link>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      img="/films/lecture.webp"
+      eyebrow="Frame 404"
+      title={<>This page skipped a frame.</>}
+      sub="It may have moved, or the link may have a typo."
+      credit="Undergraduate, by Toonitt Media · Coming February 2027"
+      focus="60% 40%"
+    >
+      <Link href="/" className="button primary">
+        Back to the start
+      </Link>
+      <Link href="/install" className="button">
+        Install Fanimate
+      </Link>
+    </PageHero>
   );
 }

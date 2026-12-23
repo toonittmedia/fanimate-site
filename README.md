@@ -1,11 +1,11 @@
 # fanimate.org
 
-The website for [Fanimate](https://github.com/toonittmedia/fanimate), the free, open-source 2D character animation app. It has the home page with a live bone-rig demo, the install guide, the Assistant page (a feature in development for 0.5) and the release notes.
+The website for [Fanimate](https://github.com/toonittmedia/fanimate), the free, open-source 2D character animation app. It has the home page, the install guide, the Assistant page and the release notes.
 
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 with the App Router, React 19 and TypeScript (strict)
-- [GSAP](https://gsap.com) with `@gsap/react` for the scroll reveals and the rig demo
+- [GSAP](https://gsap.com) with `@gsap/react` for the site's motion (see `src/components/Motion.tsx`)
 - Plain CSS: one design system in `src/app/globals.css`, CSS Modules for component styles
 - No runtime dependencies beyond those; the brand assets are copied in from the app repository
 
@@ -16,7 +16,7 @@ Needs Node 20.9 or later and [pnpm](https://pnpm.io).
 ```sh
 pnpm install
 pnpm dev          # http://localhost:3000
-pnpm test         # node --test tests/ (rig maths, release parsing)
+pnpm test         # node --test (release parsing)
 pnpm typecheck    # tsc --noEmit
 pnpm build        # production build
 ```
@@ -24,28 +24,32 @@ pnpm build        # production build
 Other scripts:
 
 - `pnpm sync-brand` copies colours, logos and fonts from a clone of the Fanimate repository at `../fanimate` (or a path given as an argument, or `FANIMATE_REPO`) into `public/brand/`. Fonts are subset to WOFF2, which needs Python with `pip install fonttools brotli`. The output is committed, so a deploy never needs the app repository.
-- `pnpm shots [base-url]` starts headless Chrome (found at `CHROME` or the usual install path), screenshots `/`, `/install`, `/assistant` and `/whats-new` at 390, 820 and 1360 px wide in the Night, Studio Grey and Day themes into `shots/`, and prints the console errors and failed requests of each page. It exits non-zero if any page logged a console error. Run it against `pnpm dev` or `pnpm start`. It uses Node's built-in WebSocket, so it needs nothing installed.
+- `pnpm shots [base-url]` starts headless Chrome (found at `CHROME` or the usual install path), screenshots `/`, `/install`, `/assistant` and `/whats-new` at 390, 820 and 1360 px wide into `shots/`, and prints the console errors and failed requests of each page. It exits non-zero if any page logged a console error. Run it against `pnpm dev` or `pnpm start`. It uses Node's built-in WebSocket, so it needs nothing installed.
 
 ## Layout
 
 ```
 src/
   app/              Routes (App Router): page.tsx (home), install/, assistant/, whats-new/,
-                    layout.tsx (header, footer, theme boot script), globals.css (design system),
+                    layout.tsx (fonts, header, footer), globals.css (design system),
                     robots.ts, sitemap.ts, not-found.tsx
-  components/       Header, Footer, ThemeSwitch, Motion (scroll reveals for [data-reveal]),
-                    Rig (the bone-rig demo), Chat, Downloads, CodeBlock (commands with a Copy button)
+  components/       Header, Footer, Motion (all GSAP motion), Downloads, HeroCta,
+                    CodeBlock (commands with a Copy button)
   lib/
-    rig-math.js     The demo rig's maths: easing, looping keys, two-bone IK, no DOM (tested)
+    films.ts        The films on the home page (sample scenes for now)
     releases.js     Reads the latest GitHub release and picks the download for each platform (tested)
 tests/              node:test suites for lib/
 scripts/            sync-brand.mjs, shots.mjs
 public/brand/       Brand assets copied by sync-brand (do not edit by hand)
 ```
 
-The demo rig's maths lives in `src/lib/rig-math.js` and is covered by `tests/rig-math.test.mjs`; keep the component (`src/components/Rig.tsx`) to drawing and input, and put any new maths in the library with a test.
+## Design
 
-Themes are Night, Studio Grey and Day, from the app's brand tokens. The choice is kept in `localStorage` under `fanimate-theme` and applied before paint by the boot script in `layout.tsx`.
+The site follows the **Premiere** direction: one dark theme, films first, few words. Display type is Archivo at its widest and small print is IBM Plex Mono, both loaded with `next/font`. Colours are the app's brand colours (violet, keyframe amber, bone teal), set once at the top of `globals.css`. There is no theme switch and no live demo of the app.
+
+Motion is GSAP only, in `Motion.tsx`: the hero still pushes in and drifts, film stills wipe in, everything else fades up. Only transform, opacity and clip-path are animated, and nothing moves for visitors who turn on Reduce Motion.
+
+The pictures in `public/films/` are scenes from Undergraduate, Toonitt Media's animated series (coming February 2027). Swap in real films made in Fanimate by editing `src/lib/films.ts`.
 
 ## Writing for the site
 
@@ -71,7 +75,7 @@ Security headers and caching for `/brand/` are set in `next.config.mjs`.
 
 ## Contributing
 
-Issues and pull requests are welcome. Before opening one, run `pnpm typecheck`, `pnpm test` and `pnpm build`, and for visual changes `pnpm shots` and look at the three widths and themes. The clean-room rule of the app applies here too: no artwork, icons or text from other animation products.
+Issues and pull requests are welcome. Before opening one, run `pnpm typecheck`, `pnpm test` and `pnpm build`, and for visual changes `pnpm shots` and look at the three widths. The clean-room rule of the app applies here too: no artwork, icons or text from other animation products.
 
 ## Licence
 
