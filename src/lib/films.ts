@@ -94,6 +94,6 @@ export const ART = {
   export: { src: '/films/export.webp', alt: 'A witch and her cat race on a broom through a snowy sky.', by: PC(14, "The Dragon's Tooth"), w: 900, h: 506 },
   titles: { src: '/films/titles.webp', alt: 'A presenter holds a microphone under glowing balloons.', by: PC(22, 'The Voting System'), w: 900, h: 379 },
   saves: { src: '/films/saves.webp', alt: 'A girl sleeps in a big bed while someone looks in.', by: PC(11, 'Witches of Chaosah'), w: 900, h: 412 },
-  offline: { src: '/films/offline.webp', alt: 'A lone witch stands on a peak at sunset.', by: PC(14, "The Dragon's Tooth"), w: 900, h: 343 },
+  offline: { src: '/films/offline.webp', alt: 'A girl runs along a hilltop at sunset while a donkey grazes below.', by: PC(20, 'The Picnic'), w: 900, h: 426 },
   celebrate: { src: '/films/celebrate.webp', alt: 'A girl holds up a trophy as confetti falls around her.', by: PC(6, 'The Potion Contest'), w: 1600, h: 982 },
 } satisfies Record<string, Omit<Still, 'title'>>;
