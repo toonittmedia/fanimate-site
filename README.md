@@ -49,7 +49,7 @@ The site follows the **Premiere** direction: one dark theme, films first, few wo
 
 Motion is GSAP only, in `Motion.tsx`: the hero still pushes in and drifts, film stills wipe in, everything else fades up. Only transform, opacity and clip-path are animated, and nothing moves for visitors who turn on Reduce Motion.
 
-The film stills and characters in `public/art/` are sample scenes drawn for the site. Swap in real films made in Fanimate by editing `src/lib/films.ts`.
+The pictures in `public/films/` are placeholders: panels from Pepper&Carrot by David Revoy, shared under CC BY 4.0, which asks for credit. Swap in real films made in Fanimate by editing `src/lib/films.ts`, and keep the credit while any Pepper&Carrot picture is on the page.
 
 ## Writing for the site
 

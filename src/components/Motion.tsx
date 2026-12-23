@@ -27,6 +27,7 @@ function showAll() {
  * - [data-push]   the hero still eases in from slightly closer, then drifts as the page scrolls
  * - [data-title]  the hero title rises in, then the credit is revealed like a caption card
  * - [data-wipe]   film stills wipe in from the left when they reach the screen
+ * - [data-strip]  the film strip's rows slide past in opposite directions, tied to the scroll
  * - [data-reveal] everything else fades up, a few at a time
  */
 export default function Motion() {
@@ -71,6 +72,19 @@ export default function Motion() {
                 duration: 1.1,
                 ease: "power3.inOut",
                 scrollTrigger: { trigger: el, start: "top 85%", once: true },
+              },
+            );
+          });
+
+          gsap.utils.toArray<HTMLElement>("[data-strip]").forEach((row) => {
+            const dir = row.dataset.strip === "right" ? 1 : -1;
+            gsap.fromTo(
+              row,
+              { x: 0 },
+              {
+                x: () => dir * Math.max(0, row.scrollWidth - window.innerWidth) * 0.45,
+                ease: "none",
+                scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true },
               },
             );
           });
