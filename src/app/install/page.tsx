@@ -92,7 +92,7 @@ export default function InstallPage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="band-violet" data-reveal>
+          <div className="band-violet" id="unsigned" data-reveal>
             <h2>Your computer may warn you once.</h2>
             <p className="lead">
               Fanimate isn&apos;t signed by Apple or Microsoft yet, so the first launch shows a warning. The steps above
