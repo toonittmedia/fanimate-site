@@ -934,6 +934,16 @@ section.wrap:not(.doc):not(.section) {
     text-align: left;
   }
 
+  .hero-still {
+    bottom: auto;
+    height: 62%;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(to top, var(--ink) 40%, rgba(14, 11, 20, 0) 62%),
+      linear-gradient(to bottom, rgba(14, 11, 20, 0.6) 0%, rgba(14, 11, 20, 0) 18%);
+  }
+
   .hero-body {
     flex-direction: column;
     align-items: flex-start;
