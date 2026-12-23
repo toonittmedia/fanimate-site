@@ -763,26 +763,26 @@ code {
 }
 
 .fa-stroke1 {
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: fa-draw1 6s ease-in-out infinite;
 }
 
 @keyframes fa-draw1 {
-  0% { stroke-dashoffset: 260; }
+  0% { stroke-dashoffset: 1; }
   30%, 100% { stroke-dashoffset: 0; }
 }
 
 .fa-stroke2 {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: fa-draw2 6s ease-in-out infinite;
 }
 
 @keyframes fa-draw2 {
-  0%, 34% { stroke-dashoffset: 200; }
-  50% { stroke-dashoffset: 90; }
-  51%, 72% { stroke-dashoffset: 200; }
+  0%, 34% { stroke-dashoffset: 1; }
+  50% { stroke-dashoffset: 0.45; }
+  51%, 72% { stroke-dashoffset: 1; }
   90%, 100% { stroke-dashoffset: 0; }
 }
 
@@ -838,25 +838,25 @@ code {
 }
 
 .fa-slash {
-  stroke-dasharray: 90;
-  stroke-dashoffset: 90;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: fa-slash 5s ease-in-out infinite;
 }
 
 @keyframes fa-slash {
-  0%, 25% { stroke-dashoffset: 90; }
+  0%, 25% { stroke-dashoffset: 1; }
   38%, 80% { stroke-dashoffset: 0; }
-  92%, 100% { stroke-dashoffset: 90; }
+  92%, 100% { stroke-dashoffset: 1; }
 }
 
 .fa-line {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: fa-line 5s linear infinite;
 }
 
 @keyframes fa-line {
-  0% { stroke-dashoffset: 420; }
+  0% { stroke-dashoffset: 1; }
   85%, 100% { stroke-dashoffset: 0; }
 }
 

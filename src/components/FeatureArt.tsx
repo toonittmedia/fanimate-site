@@ -132,8 +132,8 @@ function Art({ k, live }: { k: FeatureKey; live: React.RefObject<boolean> }) {
       return (
         <svg viewBox="0 0 400 250" role="img" aria-label="A drawing saves itself, the app crashes, and the drawing comes back">
           <rect x="28" y="28" width="276" height="194" rx="8" fill="var(--text)" />
-          <path className="fa-stroke1" d="M60 170 C 90 90, 140 90, 160 140 S 230 190, 270 100" fill="none" stroke="var(--violet)" strokeWidth="6" strokeLinecap="round" />
-          <path className="fa-stroke2" d="M70 80 Q 150 60 260 190" fill="none" stroke="var(--amber)" strokeWidth="6" strokeLinecap="round" />
+          <path className="fa-stroke1" pathLength={1} d="M60 170 C 90 90, 140 90, 160 140 S 230 190, 270 100" fill="none" stroke="var(--violet)" strokeWidth="6" strokeLinecap="round" />
+          <path className="fa-stroke2" pathLength={1} d="M70 80 Q 150 60 260 190" fill="none" stroke="var(--amber)" strokeWidth="6" strokeLinecap="round" />
           <g transform="rotate(-90 338 46)">
             <circle cx="338" cy="46" r="14" fill="none" stroke="var(--border)" strokeWidth="4" />
             <circle className="fa-ring" cx="338" cy="46" r="14" fill="none" stroke="var(--teal)" strokeWidth="4" strokeLinecap="round" />
@@ -165,9 +165,9 @@ function Art({ k, live }: { k: FeatureKey; live: React.RefObject<boolean> }) {
             <path className="fa-arc a2" d="M-20 6 A 28 28 0 0 1 20 6" />
             <path className="fa-arc" d="M-10 18 A 14 14 0 0 1 10 18" />
             <circle cx="0" cy="28" r="3" fill="var(--text)" stroke="none" />
-            <path className="fa-slash" d="M-34 -24 L 34 40" stroke="#ff6fa5" />
+            <path className="fa-slash" pathLength={1} d="M-34 -24 L 34 40" stroke="#ff6fa5" />
           </g>
-          <path className="fa-line" d="M30 170 C 80 120, 120 210, 170 160 S 250 110, 300 165" fill="none" stroke="var(--amber)" strokeWidth="5" strokeLinecap="round" />
+          <path className="fa-line" pathLength={1} d="M30 170 C 80 120, 120 210, 170 160 S 250 110, 300 165" fill="none" stroke="var(--amber)" strokeWidth="5" strokeLinecap="round" />
           <g className="fa-pencil">
             <g transform="rotate(-40) translate(-4 -44)">
               <rect x="0" y="0" width="9" height="34" rx="2" className="pr-violet" />
