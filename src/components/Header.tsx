@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const DOCS = "https://github.com/toonittmedia/fanimate/tree/main/docs";
 
@@ -14,9 +15,33 @@ const LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const overHero = pathname === "/";
+  // "top": clear over the picture. "hidden": tucked away while you read down. "back": slides in, see-through, when you scroll up.
+  const [mode, setMode] = useState<"top" | "hidden" | "back">("top");
+
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (y < 80) setMode("top");
+      else if (y > last + 4) setMode("hidden");
+      else if (y < last - 4) setMode("back");
+      last = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   return (
-    <header className={overHero ? "site-header over" : "site-header"}>
+    <header className={`site-header is-${mode}`}>
       <div className="wrap header-row">
         <Link href="/" className="brand" aria-label="Fanimate home">
           <img src="/brand/fanimate-lockup-dark.svg" alt="" width={172} height={34} />

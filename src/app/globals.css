@@ -257,21 +257,25 @@ code {
 /* ---------- Header and footer ---------- */
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 10;
-  background: rgba(14, 11, 20, 0.86);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-
-.site-header.over {
-  position: absolute;
   left: 0;
   right: 0;
-  background: none;
-  backdrop-filter: none;
-  border-bottom: 0;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  transition: transform 420ms var(--ease), background-color 300ms var(--ease), border-color 300ms var(--ease),
+    backdrop-filter 300ms var(--ease);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-101%);
+}
+
+.site-header.is-back {
+  background: rgba(14, 11, 20, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .header-row {
