@@ -2292,6 +2292,7 @@ section.wrap:not(.doc):not(.section) {
 .kind {
   position: relative;
   display: grid;
+  align-content: start;
   gap: 8px;
   padding: 22px;
   border: 1.5px solid var(--border);
