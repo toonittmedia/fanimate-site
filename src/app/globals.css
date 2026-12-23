@@ -402,19 +402,15 @@ code {
     linear-gradient(to bottom, rgba(14, 11, 20, 0.6) 0%, rgba(14, 11, 20, 0) 18%);
 }
 
-/* On wide screens the picture sits to the right and fades into the night on the left, so the title never covers the subject. */
+/* On wide screens the whole picture shows, dimmed evenly and a little deeper behind the words so the title reads. */
 @media (min-width: 861px) {
   .hero {
     background: var(--ink);
   }
 
-  .hero-still {
-    left: 30%;
-  }
-
   .hero-scrim {
-    background: linear-gradient(to right, var(--ink) 30%, rgba(14, 11, 20, 0.7) 40%, rgba(14, 11, 20, 0) 58%),
-      linear-gradient(to top, var(--ink) 0%, rgba(14, 11, 20, 0.4) 22%, rgba(14, 11, 20, 0) 45%),
+    background: linear-gradient(to right, rgba(14, 11, 20, 0.78) 0%, rgba(14, 11, 20, 0.6) 40%, rgba(14, 11, 20, 0.3) 70%, rgba(14, 11, 20, 0.22) 100%),
+      linear-gradient(to top, var(--ink) 0%, rgba(14, 11, 20, 0.5) 18%, rgba(14, 11, 20, 0) 42%),
       linear-gradient(to bottom, rgba(14, 11, 20, 0.6) 0%, rgba(14, 11, 20, 0) 18%);
   }
 }
