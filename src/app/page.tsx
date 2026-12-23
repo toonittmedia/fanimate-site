@@ -79,6 +79,23 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        <div className="wrap studio">
+          <div className="section-head" data-reveal>
+            <h2>The whole film, one window.</h2>
+            <p className="muted">Draw it, rig it, time it and voice it, all in one place.</p>
+          </div>
+          <figure className="studio-shot" data-reveal>
+            <img
+              src="/films/app-window.webp"
+              alt="Fanimate with Ade from Undergraduate open on the canvas, his bones and layers listed on the right and the timeline below."
+              width={1366}
+              height={768}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </section>
 
       <section id="features" className="wrap section">
