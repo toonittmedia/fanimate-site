@@ -10,7 +10,7 @@ const API = 'https://api.github.com/repos/toonittmedia/fanimate';
 const GH = 'https://github.com/toonittmedia/fanimate';
 
 type Person = { login: string; avatar: string; url: string };
-type Change = { title: string; url: string; date: string };
+type Change = { url: string; date: string };
 type State = { status: 'loading' | 'ready' | 'error'; people: Person[]; latest: Change | null };
 
 /** Empty seats shown after the faces: the place for the next person. */
@@ -48,7 +48,7 @@ export default function Community() {
         const merged = (Array.isArray(pulls) ? pulls : [])
           .filter((p) => p && p.merged_at)
           .sort((a, b) => Date.parse(b.merged_at) - Date.parse(a.merged_at))[0];
-        const latest = merged ? { title: String(merged.title), url: String(merged.html_url), date: String(merged.merged_at) } : null;
+        const latest = merged ? { url: String(merged.html_url), date: String(merged.merged_at) } : null;
         setState({ status: people.length ? 'ready' : 'error', people, latest });
       })
       .catch(() => setState({ status: 'error', people: [], latest: null }))
@@ -121,10 +121,10 @@ export default function Community() {
       {state.latest && (
         <p className="people-latest">
           <span className="mono">Latest change</span>{' '}
-          <a href={state.latest.url}>{state.latest.title}</a>{' '}
-          <span className="mono">
-            {new Date(state.latest.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
-          </span>
+          <a href={state.latest.url}>
+            went in on{' '}
+            {new Date(state.latest.date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}
+          </a>
         </p>
       )}
     </div>

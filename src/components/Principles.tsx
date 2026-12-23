@@ -116,6 +116,7 @@ function build(id: string, root: HTMLElement): gsap.core.Timeline {
   switch (id) {
     case 'squash': {
       const b = q('[data-p="ball"]');
+      gsap.set(b, { transformOrigin: '50% 100%' });
       tl.set(b, { y: -110, scaleX: 0.85, scaleY: 1.18 })
         .to(b, { y: 0, scaleX: 0.85, scaleY: 1.18, duration: 0.42, ease: 'power2.in' })
         .to(b, { scaleX: 1.4, scaleY: 0.6, duration: 0.08, ease: 'power1.out' })
@@ -127,6 +128,7 @@ function build(id: string, root: HTMLElement): gsap.core.Timeline {
     }
     case 'anticipation': {
       const s = q('[data-p="sack"]');
+      gsap.set(s, { transformOrigin: '50% 100%' });
       tl.to(s, { scaleX: 1.25, scaleY: 0.7, duration: 0.45, ease: 'power2.out', delay: 0.4 })
         .to(s, { scaleX: 0.85, scaleY: 1.2, y: -96, duration: 0.32, ease: 'power3.out' })
         .to(s, { scaleX: 1, scaleY: 1, duration: 0.2 }, '-=0.1')
