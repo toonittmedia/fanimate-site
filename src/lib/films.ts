@@ -17,7 +17,7 @@ export const HERO: Film = {
   title: 'Rooftop',
   by: 'Sample scene',
   length: '0:24',
-  still: '/art/scene-dusk.svg',
+  still: '/art/scene-hero.svg',
   alt: 'A cartoon character waves from a rooftop at dusk, under a big orange sun.',
 };
 

@@ -75,6 +75,7 @@ export default function Home() {
           </article>
           <article className="tile tile-amber" data-reveal>
             <p className="tag">Lip sync</p>
+            <img src="/art/mouths.svg" alt="Mouth shapes over a voice waveform" className="tile-art wide short" loading="lazy" />
             <div>
               <h2>Make it talk.</h2>
               <p>Drop in a voice. The mouth follows.</p>
@@ -82,6 +83,7 @@ export default function Home() {
           </article>
           <article className="tile tile-ink" data-reveal>
             <p className="tag teal">Moho · Animate · Photoshop · SVG</p>
+            <img src="/art/files.svg" alt="Moho, Animate, Photoshop and SVG files" className="tile-art wide short" loading="lazy" />
             <div>
               <h2>Bring your work.</h2>
               <p>Open the files you already have.</p>
@@ -122,7 +124,7 @@ export default function Home() {
       </section>
 
       <section id="download" className="wrap section download">
-        <img src="/art/char-leap.svg" alt="" aria-hidden="true" className="download-art" data-reveal />
+        <img src="/art/char-leap-light.svg" alt="" aria-hidden="true" className="download-art" data-reveal />
         <h2 data-reveal>Start animating.</h2>
         <div className="download-list">
           <Downloads />
