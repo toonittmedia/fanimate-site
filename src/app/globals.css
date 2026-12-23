@@ -1477,3 +1477,137 @@ section.wrap:not(.doc):not(.section) {
     gap: 6px;
   }
 }
+
+/* Download: one big button for this computer, the rest to the side */
+.dl-a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  margin-top: 40px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--night);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.dl-a.solo {
+  grid-template-columns: 1fr;
+}
+
+.dl-big.button.primary {
+  min-height: 68px;
+  padding: 18px 34px;
+  font-size: 20px;
+  gap: 12px;
+  transition: background 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.dl-big.button.primary:hover {
+  transform: translateY(-1px);
+}
+
+.dl-arrow {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dl-size {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.dl-meta {
+  margin-top: 16px;
+  max-width: 46ch;
+}
+
+.dl-meta a {
+  color: var(--text);
+}
+
+.dl-others {
+  display: grid;
+  gap: 24px;
+  padding-left: clamp(32px, 4vw, 48px);
+  border-left: 1px solid var(--border);
+}
+
+.dl-a.solo .dl-others {
+  padding-left: 0;
+  border-left: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.dl-pick {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.dl-other h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.chip.main {
+  background: var(--panel);
+}
+
+.chip .mono {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dl-foot {
+  margin-top: 24px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .dl-a {
+    grid-template-columns: 1fr;
+  }
+
+  .dl-others {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .dl-big.button.primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
