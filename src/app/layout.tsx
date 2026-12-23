@@ -21,8 +21,12 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description =
-  "Fanimate is a free, open-source app for 2D character animation. Rig a character, draw it frame by frame, make it talk. Windows, macOS and Linux.";
+const description = "Free, open-source 2D animation for Windows, macOS and Linux.";
+
+// Absolute address on the Netlify host, so link previews (WhatsApp in particular)
+// can fetch the picture even before fanimate.org's DNS points at Netlify.
+// Once it does, Netlify redirects this host to fanimate.org.
+const SHARE_IMAGE = "https://fanimate.netlify.app/brand/social-card.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fanimate.org"),
@@ -39,13 +43,13 @@ export const metadata: Metadata = {
     siteName: "Fanimate",
     title: "Fanimate: free to animate",
     description,
-    images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "Fanimate: free to animate. Ade, Dayo and Ola from Undergraduate at the LASU gate." }],
+    images: [{ url: SHARE_IMAGE, width: 1200, height: 630, type: "image/jpeg", alt: "Fanimate: free to animate." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fanimate: free to animate",
     description,
-    images: ["/brand/social-card.png"],
+    images: [SHARE_IMAGE],
   },
 };
 
