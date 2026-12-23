@@ -23,7 +23,10 @@ function get(path: string, signal: AbortSignal) {
   );
 }
 
-const isBot = (c: { type?: string; login?: string }) => c.type === 'Bot' || /\[bot\]$/i.test(c.login ?? '');
+/** Bots and AI coding agents are left out: the count is for people. */
+const AGENTS = /^(claude|claude-code|copilot|copilot-swe-agent|github-actions|dependabot|renovate|devin-ai-integration|codex|openai-codex|cursoragent|cursor-agent|google-labs-jules|jules|sweep-ai|coderabbitai|sourcery-ai)$/i;
+const isBot = (c: { type?: string; login?: string }) =>
+  c.type === 'Bot' || /\[bot\]$/i.test(c.login ?? '') || AGENTS.test(c.login ?? '');
 
 /**
  * How many people have shaped Fanimate, their faces, and the latest change that went in.
