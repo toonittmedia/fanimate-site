@@ -40,6 +40,7 @@ const S = {
   library: { src: '/films/library.webp', title: 'Group work', alt: 'Okon works on a laptop in the library while Ade and Dayo laugh beside him.' },
   corridor: { src: '/films/corridor.webp', title: 'Class rep', alt: 'Ifeoma chases Ade and Dayo down a corridor, holding up her clipboard.' },
   dean: { src: '/films/dean.webp', title: "Dean's office", alt: 'Dean Folake gives Ade a long look over her desk while he smiles nervously.' },
+  okafor: { src: '/films/okafor.webp', title: 'Big ideas', alt: 'Prof. Okafor lectures with passion while Ade nods off and Ola takes notes.' },
   results: { src: '/films/results.webp', title: 'Results day', alt: 'Ade jumps for joy with his phone while Dayo cheers and Ola claps.' },
 };
 
@@ -51,7 +52,7 @@ export const FEATURED: Still[] = [still('lecture'), still('library'), still('res
 /** The strip of films that slides past as the page scrolls. Two rows. */
 export const STRIP: Still[][] = [
   [still('gate'), still('hostel'), still('corridor'), still('studio'), still('dean'), still('library')],
-  [still('dean'), still('results'), still('lecture'), still('corridor'), still('gate'), still('studio')],
+  [still('dean'), still('results'), still('okafor'), still('corridor'), still('lecture'), still('studio')],
 ];
 
 const art = (k: keyof typeof S) => ({ src: S[k].src, alt: S[k].alt, by: UG, w: 1344, h: 756 });
