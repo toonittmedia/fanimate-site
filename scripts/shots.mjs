@@ -1,7 +1,7 @@
-// Screenshots of the site in headless Chrome, at three widths and in the three themes.
+// Screenshots of the site in headless Chrome, at three widths. The site has one theme.
 //
 //   node scripts/shots.mjs [base-url]      (default http://localhost:3000)
-//   SHOTS_PAGES=home SHOTS_WIDTHS=1360 SHOTS_THEMES=night  limit what is shot
+//   SHOTS_PAGES=home SHOTS_WIDTHS=1360  limit what is shot
 //
 // Chrome is found at CHROME or the usual Windows path. It is driven over its
 // DevTools websocket with Node's built-in WebSocket, so there is nothing to
@@ -33,7 +33,7 @@ const PAGES = [
 ];
 const pick = (name, all, parse = (x) => x) => (process.env[name] ? process.env[name].split(",").map(parse) : all);
 const WIDTHS = pick("SHOTS_WIDTHS", [390, 820, 1360], Number);
-const THEMES = pick("SHOTS_THEMES", ["night", "studio-grey", "day"]);
+const THEMES = ["premiere"];
 const OUT = join(process.cwd(), "shots");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

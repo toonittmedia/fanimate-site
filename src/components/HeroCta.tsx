@@ -26,6 +26,6 @@ export default function HeroCta() {
 
 export function HeroVersion() {
   const { status, release } = useRelease();
-  if (status === 'ready' && release) return <>version {versionLabel(release.tag_name)}</>;
-  return <>free for everyone</>;
+  if (status === 'ready' && release) return <>{versionLabel(release.tag_name)}</>;
+  return null;
 }
