@@ -58,16 +58,17 @@ export default function Downloads() {
                       Download for {me.name}
                       {formatSize(main.size) && <span className="dl-size mono">{formatSize(main.size)}</span>}
                     </a>
-                    <p className="fine dl-meta">
-                      {me.note}
-                      {rest.map((f) => (
-                        <span key={f.name}>
-                          {' '}
-                          <a href={f.url}>{f.label}</a>
-                          {formatSize(f.size) && <span className="mono"> {formatSize(f.size)}</span>}
-                        </span>
-                      ))}
-                    </p>
+                    <p className="fine dl-meta">{me.note}</p>
+                    {rest.length > 0 && (
+                      <div className="chips dl-rest">
+                        {rest.map((f) => (
+                          <a key={f.name} className="chip" href={f.url}>
+                            {f.label}
+                            {formatSize(f.size) && <span className="mono">{formatSize(f.size)}</span>}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
                 <div className="dl-others">
