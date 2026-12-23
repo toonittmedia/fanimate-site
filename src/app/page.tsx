@@ -4,7 +4,7 @@ import Community from '@/components/Community';
 import FeatureArt from '@/components/FeatureArt';
 import HeroCta, { HeroVersion } from '@/components/HeroCta';
 import Principles from '@/components/Principles';
-import { ART, ART_CREDIT, FEATURED, HERO, STRIP, type Still } from '@/lib/films';
+import { ART, ART_CREDIT, FEATURED, HERO, type Still } from '@/lib/films';
 
 export const metadata: Metadata = {
   title: { absolute: 'Fanimate: free to animate' },
@@ -78,22 +78,6 @@ export default function Home() {
               </figure>
             ))}
           </div>
-        </div>
-
-        <div className="strip" aria-label="More films">
-          {STRIP.map((row, r) => (
-            <div className="strip-row" data-strip={r % 2 === 0 ? 'left' : 'right'} key={r}>
-              {row.map((f) => (
-                <figure className="strip-item" key={f.src + r}>
-                  <Img pic={f} />
-                  <figcaption>
-                    <b>{f.title}</b>
-                    <span>{f.by}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          ))}
         </div>
       </section>
 
