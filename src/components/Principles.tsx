@@ -137,27 +137,61 @@ function build(id: string, root: HTMLElement): gsap.core.Timeline {
       break;
     }
     case 'follow': {
+      // Only the body is animated. The antenna is a damped spring that is
+      // pushed around by the body's acceleration, so it can only ever lag
+      // behind, swing past when the body stops, then settle.
       const body = q('[data-p="body"]')[0];
       const stalk = q('[data-p="stalk"]')[0];
       const tip = q('[data-p="tip"]')[0];
-      const st = { b: 0, t: 0 };
       const x0 = 64;
+      const L = 56;
+      const base = GROUND - 48;
+      const DIST = 192;
+      const MOVE = 0.8;
+      const HOLD = 1.4;
+      const inOut = gsap.parseEase('power3.inOut');
+      const total = 0.3 + MOVE + HOLD + MOVE + HOLD;
+      const bodyAt = (t: number) => {
+        let u = t - 0.3;
+        if (u <= 0) return 0;
+        if (u < MOVE) return DIST * inOut(u / MOVE);
+        u -= MOVE;
+        if (u < HOLD) return DIST;
+        u -= HOLD;
+        if (u < MOVE) return DIST * (1 - inOut(u / MOVE));
+        return 0;
+      };
+      // Simulate the spring once at a fixed step; looping replays the same frames.
+      const STEP = 1 / 240;
+      const n = Math.ceil(total / STEP) + 1;
+      const bx = new Float32Array(n);
+      const off = new Float32Array(n);
+      const K = 130;
+      const C = 4.5;
+      let d = 0;
+      let v = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i * STEP;
+        bx[i] = bodyAt(t);
+        const acc = (bodyAt(t + STEP) - 2 * bodyAt(t) + bodyAt(t - STEP)) / (STEP * STEP);
+        v += (-K * d - C * v - acc) * STEP;
+        d += v * STEP;
+        off[i] = Math.max(-L * 0.8, Math.min(L * 0.8, d));
+      }
+      const p = { t: 0 };
       const draw = () => {
-        body.setAttribute('transform', `translate(${st.b} 0)`);
-        const bx = x0 + st.b;
-        const tx = x0 + st.t;
-        stalk.setAttribute('d', `M${bx} ${GROUND - 48} Q ${bx} ${GROUND - 84} ${tx} ${GROUND - 104}`);
-        tip.setAttribute('cx', String(tx));
+        const i = Math.min(n - 1, Math.round(p.t / STEP));
+        const b = x0 + bx[i];
+        const o = off[i];
+        const tx = b + o;
+        const ty = base - Math.sqrt(L * L - o * o);
+        body.setAttribute('transform', `translate(${bx[i].toFixed(2)} 0)`);
+        stalk.setAttribute('d', `M${b.toFixed(2)} ${base} Q ${b.toFixed(2)} ${(base - L * 0.55).toFixed(2)} ${tx.toFixed(2)} ${ty.toFixed(2)}`);
+        tip.setAttribute('cx', tx.toFixed(2));
+        tip.setAttribute('cy', ty.toFixed(2));
       };
       draw();
-      const go = (x: number) => {
-        const at = tl.duration();
-        tl.to(st, { b: x, duration: 0.7, ease: 'power3.inOut', onUpdate: draw }, at);
-        tl.to(st, { t: x, duration: 1.3, ease: 'elastic.out(1.1, 0.32)', onUpdate: draw }, at + 0.18);
-        tl.to({}, { duration: 0.2 });
-      };
-      go(192);
-      go(0);
+      tl.to(p, { t: total, duration: total, ease: 'none', onUpdate: draw });
       break;
     }
     case 'ease': {
