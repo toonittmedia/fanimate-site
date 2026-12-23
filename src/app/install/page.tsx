@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import CodeBlock from '@/components/CodeBlock';
 import PageHero from '@/components/PageHero';
 import HeroCta from '@/components/HeroCta';
+import { MineBadge, OsGet } from '@/components/OsGet';
 
 export const metadata: Metadata = {
   title: 'Install Fanimate',
@@ -14,7 +15,7 @@ const RELEASES = 'https://github.com/toonittmedia/fanimate/releases';
 
 const systems = [
   {
-    id: 'windows',
+    id: 'windows' as const,
     name: 'Windows',
     needs: 'Windows 10 or 11',
     steps: [
@@ -24,7 +25,7 @@ const systems = [
     ],
   },
   {
-    id: 'macos',
+    id: 'macos' as const,
     name: 'macOS',
     needs: 'macOS 13 or later, Apple silicon',
     steps: [
@@ -34,7 +35,7 @@ const systems = [
     ],
   },
   {
-    id: 'linux',
+    id: 'linux' as const,
     name: 'Linux',
     needs: 'Any distribution, x86-64',
     steps: [
@@ -74,16 +75,25 @@ export default function InstallPage() {
             {systems.map((s) => (
               <article className="os-tile" id={s.id} key={s.id} data-reveal>
                 <header>
-                  <h2>{s.name}</h2>
+                  <div className="os-title">
+                    <h2>{s.name}</h2>
+                    <MineBadge id={s.id} />
+                  </div>
                   <p className="mono fine">{s.needs}</p>
                 </header>
                 <ol className="big-steps">
                   {s.steps.map((step, i) => (
-                    <li key={i}>{step}</li>
+                    <li key={i}>
+                      <span className="step-n" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
                   ))}
                 </ol>
                 {s.code ? <CodeBlock label="Terminal" code={s.code} /> : null}
                 {s.extra ? <p className="fine">{s.extra}</p> : null}
+                <OsGet id={s.id} />
               </article>
             ))}
           </div>

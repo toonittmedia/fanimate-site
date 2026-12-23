@@ -1881,7 +1881,36 @@ section.wrap:not(.doc):not(.section) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.os-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.os-mine {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--amber);
+  border-radius: 999px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.os-get {
+  margin-top: auto;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.os-get .mono {
+  font-size: 13px;
+  opacity: 0.7;
 }
 
 .os-tile {
@@ -1911,16 +1940,21 @@ section.wrap:not(.doc):not(.section) {
 }
 
 .big-steps li {
-  counter-increment: s;
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 12px;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  align-items: start;
   font-size: 17px;
   line-height: 1.5;
 }
 
-.big-steps li::before {
-  content: counter(s);
+.big-steps b {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.step-n {
   display: grid;
   place-items: center;
   width: 32px;
