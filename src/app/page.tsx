@@ -170,8 +170,7 @@ export default function Home() {
           <Downloads />
         </div>
         <p className="art-credit">
-          {ART_CREDIT.text}{' '}
-          <a href={ART_CREDIT.source}>Pepper&amp;Carrot</a> · <a href={ART_CREDIT.licence}>Licence</a>
+          {ART_CREDIT.text}
         </p>
       </section>
     </>

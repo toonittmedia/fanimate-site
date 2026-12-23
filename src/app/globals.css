@@ -1612,3 +1612,353 @@ section.wrap:not(.doc):not(.section) {
     justify-content: center;
   }
 }
+
+/* ---------- Inner pages ---------- */
+
+.page-hero {
+  position: relative;
+  min-height: clamp(520px, 72vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.page-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgba(14, 11, 20, 0.8) 0%, rgba(14, 11, 20, 0.62) 40%, rgba(14, 11, 20, 0.32) 72%, rgba(14, 11, 20, 0.24) 100%),
+    linear-gradient(to top, var(--ink) 0%, rgba(14, 11, 20, 0.5) 18%, rgba(14, 11, 20, 0) 42%),
+    linear-gradient(to bottom, rgba(14, 11, 20, 0.6) 0%, rgba(14, 11, 20, 0) 18%);
+}
+
+.page-hero-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding-top: 140px;
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.page-hero h1 {
+  font-size: clamp(52px, 7.4vw, 112px);
+  line-height: 0.9;
+}
+
+.page-hero .sub {
+  max-width: 620px;
+  margin-top: 22px;
+}
+
+.narrow {
+  max-width: 900px;
+}
+
+.narrow h2 {
+  margin-bottom: 28px;
+}
+
+.lead {
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 720px;
+  margin-top: 18px;
+}
+
+/* Three big numbered points */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.highlight {
+  background: var(--night);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(24px, 2.6vw, 36px);
+}
+
+.highlight-num {
+  display: block;
+  color: var(--amber);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  margin-bottom: 40px;
+}
+
+.highlight h3 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  margin-bottom: 14px;
+}
+
+.highlight p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* Release history */
+.timeline {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.timeline li {
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline a {
+  display: grid;
+  grid-template-columns: 140px 160px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 8px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), padding 0.3s var(--ease);
+}
+
+.timeline a:hover {
+  background: var(--night);
+  padding-left: 18px;
+}
+
+.timeline-v {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.timeline-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.timeline-line {
+  color: var(--text);
+  font-size: 17px;
+}
+
+.timeline-note {
+  margin-top: 28px;
+}
+
+/* Picture beside words */
+.split-feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.plain-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+}
+
+.plain-list b {
+  font-stretch: 112%;
+}
+
+/* A violet band with a short promise */
+.band-violet {
+  background: linear-gradient(135deg, var(--violet-dark), #1c0d3d);
+  border-radius: 18px;
+  padding: clamp(36px, 5vw, 72px);
+}
+
+.band-violet .lead {
+  color: var(--lavender);
+}
+
+.band-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 40px;
+}
+
+.band-list li {
+  color: var(--lavender);
+  font-size: 18px;
+  padding-left: 30px;
+  position: relative;
+}
+
+.band-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+/* Questions that open */
+.faq {
+  border-top: 1px solid var(--border);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(19px, 1.7vw, 23px);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  font-family: var(--font-mono), monospace;
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--amber);
+  transition: transform 0.3s var(--ease);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details > *:not(summary) {
+  margin-bottom: 18px;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.faq details > :last-child {
+  margin-bottom: 28px;
+}
+
+.help-line {
+  margin-top: 32px;
+}
+
+/* Install: one tile per system */
+.os-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.os-tile {
+  background: var(--night);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(24px, 2.6vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.os-tile h2 {
+  font-size: clamp(32px, 3vw, 44px);
+}
+
+.os-tile header .fine {
+  margin-top: 8px;
+}
+
+.big-steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: s;
+  display: grid;
+  gap: 16px;
+}
+
+.big-steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.big-steps li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+@media (max-width: 1100px) {
+  .os-tiles,
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .split-feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .page-hero .hero-still {
+    bottom: auto;
+    height: 64%;
+  }
+
+  .page-hero-scrim {
+    background: linear-gradient(to top, var(--ink) 38%, rgba(14, 11, 20, 0.3) 60%, rgba(14, 11, 20, 0) 75%),
+      linear-gradient(to bottom, rgba(14, 11, 20, 0.6) 0%, rgba(14, 11, 20, 0) 18%);
+  }
+
+  .page-hero-body {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 280px;
+  }
+
+  .timeline a {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+  }
+
+  .timeline-line {
+    grid-column: 1 / -1;
+  }
+
+  .band-list {
+    grid-template-columns: 1fr;
+  }
+}
