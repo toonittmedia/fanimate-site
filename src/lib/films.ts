@@ -91,9 +91,5 @@ export const ART = {
   draw: { src: '/films/draw.webp', alt: 'A girl sweeps past three sketched posters on a wall.', by: PC(23, 'Take a Chance'), w: 1280, h: 753 },
   talk: { src: '/films/talk.webp', alt: 'A man sings into a microphone with his arm around a shy girl.', by: PC(22, 'The Voting System'), w: 1280, h: 662 },
   bring: { src: '/films/bring.webp', alt: 'Two old witches read by a fire with a cauldron between them.', by: PC(14, "The Dragon's Tooth"), w: 1280, h: 582 },
-  export: { src: '/films/export.webp', alt: 'A witch and her cat race on a broom through a snowy sky.', by: PC(14, "The Dragon's Tooth"), w: 900, h: 506 },
-  titles: { src: '/films/titles.webp', alt: 'A presenter holds a microphone under glowing balloons.', by: PC(22, 'The Voting System'), w: 900, h: 379 },
-  saves: { src: '/films/saves.webp', alt: 'A girl sleeps in a big bed while someone looks in.', by: PC(11, 'Witches of Chaosah'), w: 900, h: 412 },
-  offline: { src: '/films/offline.webp', alt: 'A girl runs along a hilltop at sunset while a donkey grazes below.', by: PC(20, 'The Picnic'), w: 900, h: 426 },
   celebrate: { src: '/films/celebrate.webp', alt: 'A girl holds up a trophy as confetti falls around her.', by: PC(6, 'The Potion Contest'), w: 1600, h: 982 },
 } satisfies Record<string, Omit<Still, 'title'>>;

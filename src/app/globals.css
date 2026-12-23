@@ -661,6 +661,238 @@ code {
   color: var(--muted);
 }
 
+/* Feature diagrams: flat shapes that act out the four smaller features. */
+.more-pic.fa {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--night);
+  border: 1px solid var(--border);
+}
+
+.more-pic.fa svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fa-paused * {
+  animation-play-state: paused !important;
+}
+
+.fa-label {
+  fill: var(--text);
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+}
+
+.fa-label.small {
+  font-size: 13px;
+}
+
+.fa-out {
+  opacity: 0;
+  animation: fa-fly 4.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.fa-out.b {
+  animation-delay: 0.18s;
+}
+
+.fa-out.c {
+  animation-delay: 0.36s;
+}
+
+@keyframes fa-fly {
+  0% { opacity: 0; transform: translate(-120px, 0) scale(0.6); }
+  14% { opacity: 1; transform: none; }
+  82% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: translate(30px, 0); }
+}
+
+.fa-gifdot {
+  animation: fa-gif 1.2s steps(4) infinite;
+}
+
+@keyframes fa-gif {
+  to { transform: translateX(48px); }
+}
+
+.fa-words {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+
+.fa-word {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 800;
+  font-stretch: 115%;
+  white-space: nowrap;
+  display: flex;
+}
+
+.fa-word span {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.fa-underline {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 26%;
+  height: 4px;
+  background: var(--amber);
+  border-radius: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.fa-ring {
+  stroke-dasharray: 88;
+  stroke-dashoffset: 88;
+  animation: fa-ring 6s linear infinite;
+}
+
+@keyframes fa-ring {
+  0% { stroke-dashoffset: 88; }
+  30% { stroke-dashoffset: 0; }
+  31%, 100% { stroke-dashoffset: 88; }
+}
+
+.fa-stroke1 {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: fa-draw1 6s ease-in-out infinite;
+}
+
+@keyframes fa-draw1 {
+  0% { stroke-dashoffset: 260; }
+  30%, 100% { stroke-dashoffset: 0; }
+}
+
+.fa-stroke2 {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: fa-draw2 6s ease-in-out infinite;
+}
+
+@keyframes fa-draw2 {
+  0%, 34% { stroke-dashoffset: 200; }
+  50% { stroke-dashoffset: 90; }
+  51%, 72% { stroke-dashoffset: 200; }
+  90%, 100% { stroke-dashoffset: 0; }
+}
+
+.fa-crash {
+  opacity: 0;
+  animation: fa-crash 6s steps(1) infinite;
+}
+
+@keyframes fa-crash {
+  0%, 50% { opacity: 0; }
+  51%, 62% { opacity: 1; }
+  63%, 100% { opacity: 0; }
+}
+
+.fa-restored {
+  opacity: 0;
+  animation: fa-restored 6s ease-out infinite;
+}
+
+@keyframes fa-restored {
+  0%, 64% { opacity: 0; }
+  70%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.fa-saved {
+  opacity: 0;
+  animation: fa-saved 6s ease-out infinite;
+}
+
+@keyframes fa-saved {
+  0%, 30% { opacity: 0; }
+  33%, 48% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.fa-arc {
+  animation: fa-arc 5s ease-in-out infinite;
+}
+
+.fa-arc.a2 {
+  animation-delay: 0.25s;
+}
+
+.fa-arc.a3 {
+  animation-delay: 0.5s;
+}
+
+@keyframes fa-arc {
+  0%, 10% { opacity: 1; }
+  30%, 80% { opacity: 0.18; }
+  95%, 100% { opacity: 1; }
+}
+
+.fa-slash {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation: fa-slash 5s ease-in-out infinite;
+}
+
+@keyframes fa-slash {
+  0%, 25% { stroke-dashoffset: 90; }
+  38%, 80% { stroke-dashoffset: 0; }
+  92%, 100% { stroke-dashoffset: 90; }
+}
+
+.fa-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: fa-line 5s linear infinite;
+}
+
+@keyframes fa-line {
+  0% { stroke-dashoffset: 420; }
+  85%, 100% { stroke-dashoffset: 0; }
+}
+
+.fa-pencil {
+  offset-path: path('M30 170 C 80 120, 120 210, 170 160 S 250 110, 300 165');
+  offset-rotate: 0deg;
+  animation: fa-pencil 5s linear infinite;
+}
+
+@keyframes fa-pencil {
+  0% { offset-distance: 0%; }
+  85%, 100% { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-pic.fa * {
+    animation: none !important;
+  }
+
+  .fa-out,
+  .fa-saved {
+    opacity: 1;
+  }
+
+  .fa-stroke1,
+  .fa-stroke2,
+  .fa-line,
+  .fa-slash {
+    stroke-dashoffset: 0;
+  }
+
+  .fa-underline {
+    transform: none;
+  }
+}
+
 /* Craft: six principles of animation, each a small looping scene. */
 .craft .section-head .muted {
   max-width: 46ch;

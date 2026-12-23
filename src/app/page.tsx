@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Downloads from '@/components/Downloads';
 import Community from '@/components/Community';
+import FeatureArt from '@/components/FeatureArt';
 import HeroCta, { HeroVersion } from '@/components/HeroCta';
 import Principles from '@/components/Principles';
 import { ART, ART_CREDIT, FEATURED, HERO, STRIP, type Still } from '@/lib/films';
@@ -119,18 +120,13 @@ export default function Home() {
         </div>
 
         <div className="more">
-          {MORE.map((f) => {
-            const pic = ART[f.key];
-            return (
-              <article className="more-item" key={f.key} data-reveal>
-                <div className="more-pic">
-                  <Img pic={pic} />
-                </div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
-            );
-          })}
+          {MORE.map((f) => (
+            <article className="more-item" key={f.key} data-reveal>
+              <FeatureArt k={f.key} />
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
