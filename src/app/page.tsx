@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Downloads from '@/components/Downloads';
+import Community from '@/components/Community';
 import HeroCta, { HeroVersion } from '@/components/HeroCta';
+import Principles from '@/components/Principles';
 import { ART, ART_CREDIT, FEATURED, HERO, STRIP, type Still } from '@/lib/films';
 
 export const metadata: Metadata = {
@@ -132,10 +134,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="craft" className="wrap section craft">
+        <div className="section-head" data-reveal>
+          <h2>Made to move.</h2>
+          <p className="muted">
+            Animators have leaned on the same twelve principles for a century. Fanimate is built around them. Here are six.
+          </p>
+        </div>
+        <Principles />
+      </section>
+
       <section id="community" className="community">
         <div className="wrap community-grid">
-          <h2 data-reveal>Yours to use, change and share.</h2>
           <div data-reveal>
+            <h2>Yours to use, change and share.</h2>
             <p>
               Fanimate is free and open source. It was started by the animators at Toonitt Media, and it is shaped in the
               open by everyone who uses it. Fork it, fix it, and send it back.
@@ -149,6 +161,7 @@ export default function Home() {
               </a>
             </div>
           </div>
+          <Community />
         </div>
       </section>
 

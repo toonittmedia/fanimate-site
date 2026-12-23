@@ -661,6 +661,148 @@ code {
   color: var(--muted);
 }
 
+/* Craft: six principles of animation, each a small looping scene. */
+.craft .section-head .muted {
+  max-width: 46ch;
+  text-align: right;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.principle {
+  background: var(--night);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px 28px;
+}
+
+.principle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  margin-bottom: 18px;
+}
+
+.principle h3 {
+  font-size: 24px;
+  font-stretch: 115%;
+}
+
+.principle p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.pr-ground {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.pr-tick {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.pr-path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.pr-amber {
+  fill: var(--amber);
+}
+
+.pr-violet {
+  fill: var(--violet);
+}
+
+.pr-teal {
+  fill: var(--teal);
+}
+
+.pr-eye {
+  fill: var(--ink);
+}
+
+.pr-label {
+  fill: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+
+/* Community: the count of people, their faces and the latest change. */
+.community .people-count {
+  font-size: clamp(96px, 12vw, 180px);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.community .people-line {
+  margin-top: 12px;
+  font-size: 20px;
+  max-width: 32ch;
+}
+
+.faces {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faces li a,
+.faces li img {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.faces li img {
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: var(--violet);
+}
+
+.face-more a {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.face-seat a {
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.community .people-latest {
+  margin-top: 28px;
+  font-size: 16px;
+}
+
+.people-latest .mono {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
 .community {
   background: var(--violet-deep);
   color: #fff;
@@ -677,6 +819,7 @@ code {
 
 .community h2 {
   font-size: clamp(44px, 5.6vw, 84px);
+  margin-bottom: 28px;
 }
 
 .community p {
@@ -1016,6 +1159,12 @@ section.wrap:not(.doc):not(.section) {
 
 /* ---------- Small screens ---------- */
 
+@media (min-width: 861px) and (max-width: 1100px) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .nav-link {
     display: none;
@@ -1068,6 +1217,14 @@ section.wrap:not(.doc):not(.section) {
 
   .tile {
     min-height: 380px;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+  }
+
+  .craft .section-head .muted {
+    text-align: left;
   }
 
   .more {
