@@ -23,9 +23,9 @@ export default function Footer() {
         </nav>
         <nav aria-label="Learn" className="footer-col">
           <h2>Learn</h2>
-          <a href={`${GH}/tree/main/docs`}>Documentation</a>
+          <Link href="/docs">Docs</Link>
           <Link href="/assistant">Assistant</Link>
-          <a href={`${GH}/issues/new/choose`}>Report a bug</a>
+          <Link href="/report">Report a problem</Link>
         </nav>
         <nav aria-label="Community" className="footer-col">
           <h2>Join in</h2>

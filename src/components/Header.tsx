@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const DOCS = "https://github.com/toonittmedia/fanimate/tree/main/docs";
+const DOCS = "/docs";
 
 const LINKS = [
   { href: "/#films", label: "Films" },

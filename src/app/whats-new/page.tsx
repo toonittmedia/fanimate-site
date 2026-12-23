@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import HeroCta from '@/components/HeroCta';
 import { HISTORY, LATEST } from '@/lib/releaseNotes';
@@ -65,7 +66,7 @@ export default function WhatsNewPage() {
           </ol>
           <p className="fine timeline-note" data-reveal>
             Fanimate is still a closed alpha. Keep backups, and{' '}
-            <a href="https://github.com/toonittmedia/fanimate/issues">tell us what goes wrong</a>.
+            <Link href="/report">tell us what goes wrong</Link>.
           </p>
         </div>
       </section>

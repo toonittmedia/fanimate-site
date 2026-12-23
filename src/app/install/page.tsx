@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import CodeBlock from '@/components/CodeBlock';
 import PageHero from '@/components/PageHero';
 import HeroCta from '@/components/HeroCta';
@@ -161,7 +162,7 @@ export default function InstallPage() {
             </details>
           </div>
           <p className="fine help-line" data-reveal>
-            Stuck? <a href="https://github.com/toonittmedia/fanimate/issues">Tell us what you saw</a> and which system
+            Stuck? <Link href="/report">Tell us what you saw</Link> and which system
             you&apos;re on.
           </p>
         </div>
