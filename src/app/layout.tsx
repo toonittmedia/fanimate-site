@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Fanimate",
     title: "Fanimate: free to animate",
     description,
-    images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "Fanimate: free to animate." }],
+    images: [{ url: "/brand/social-card.png", width: 1200, height: 630, alt: "Fanimate: free to animate. Ade, Dayo and Ola from Undergraduate at the LASU gate." }],
   },
   twitter: {
     card: "summary_large_image",
