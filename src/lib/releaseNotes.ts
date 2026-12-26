@@ -6,26 +6,29 @@
 export type Note = { v: string; date: string; line: string };
 
 export const LATEST = {
-  v: '0.6.1',
-  date: 'December 16, 2026',
-  line: 'Copy any colour straight off the canvas, pictures included.',
+  v: '0.7.2',
+  date: 'December 26, 2026',
+  line: 'Fixes for video, movements, importing and packaging.',
   highlights: [
     {
-      title: 'Pick a colour from the canvas.',
-      text: 'Open any colour swatch, press Pick from the canvas, and click anywhere. The colour you see is the colour you get.',
+      title: 'Video behaves itself.',
+      text: 'The canvas keeps up when you step through frames, and a clip is still there if you save before it is ready.',
     },
     {
-      title: 'The Eyedropper reads pictures.',
-      text: 'Click a shape to take its colours, or click a picture to take the colour under the pointer.',
+      title: 'Steadier movements.',
+      text: 'Feet no longer slide or sink where one movement runs into the next, and a walk settles with a small dip as it stops.',
     },
     {
-      title: 'One less trap.',
-      text: 'The colour popup no longer offers a blend mode that made colours invisible.',
+      title: 'Imports keep more.',
+      text: 'Moho bone movement and video looping now come across, and so do videos inside Animate symbols and groups.',
     },
   ],
 };
 
 export const HISTORY: Note[] = [
+  { v: '0.7.1', date: 'Dec 26, 2026', line: 'Video layers, ready-made movements, bones that move and stretch, and a way to send your project to another animator.' },
+  { v: '0.7.0', date: 'Dec 24, 2026', line: 'The Assistant runs the AI agent you already have, and shapes can be filled with gradients.' },
+  { v: '0.6.1', date: 'Dec 16, 2026', line: 'Pick a colour from the canvas, pictures included.' },
   { v: '0.6.0', date: 'Nov 10, 2026', line: 'Keys stop appearing while you scrub, switch layers get easier, and brush styles can be shared as files.' },
   { v: '0.5.1', date: 'Nov 9, 2026', line: 'Run plugins inside the app, paint on raster layers, see every colour in a project, and turn the canvas.' },
   { v: '0.5.0', date: 'Nov 9, 2026', line: 'The Assistant arrives, with plugins, three drawing and rigging helpers, and new ways to export.' },
